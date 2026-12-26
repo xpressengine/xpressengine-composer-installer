@@ -7,8 +7,6 @@ Composer를 통해 XE 플러그인을 `plugins/` 디렉터리에 설치하는 Co
 - PHP 7.1 이상
 - Composer 2.x
 
-Composer 1을 사용하는 프로젝트는 `xpressengine/installer` 1.x를 사용하세요.
-
 ## 설치
 
 ```bash
