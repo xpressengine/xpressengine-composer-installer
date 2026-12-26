@@ -1,6 +1,19 @@
 # Composer Installer for XE
 
-이 패키지는 composer 를 통한 XE 플러그인의 설치를 돕기위한 `composer-plugin` 입니다.
+Composer로 XE 플러그인을 `plugins/` 디렉터리에 설치합니다.
+
+## 설치 환경
+
+`xpressengine/installer` 2.0부터는 PHP 7.1 이상과 Composer 2가 필요합니다.
+Composer 1을 사용하는 프로젝트는 설치기 1.x를 유지하세요.
+
+```sh
+composer require "xpressengine/installer:^2.0"
+```
+
+Composer 2.2 이상에서 플러그인 실행을 허용할지 묻는다면 `xpressengine/installer`를 허용하세요.
+
+## 플러그인 패키지 설정
 
 플러그인이 패키지에 의해 정상적으로 설치되기 위해서는 `composer.json` 에 작성되는 항목중에 다음 조건을 만족해야 합니다.
 

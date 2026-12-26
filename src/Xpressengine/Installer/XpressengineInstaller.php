@@ -2,8 +2,6 @@
 /**
  * This file is XpressEngine 3rd party plugin installer.
  *
- * PHP version 5
- *
  * @category    Installer
  * @package     Xpressengine\Installer
  * @author      XE Developers <developers@xpressengine.com>

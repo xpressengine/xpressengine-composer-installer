@@ -5,7 +5,6 @@ use Composer\Config;
 use Composer\Downloader\DownloadManager;
 use Composer\IO\NullIO;
 use Composer\Package\Package;
-use Mockery as m;
 use PHPUnit\Framework\TestCase;
 use Xpressengine\Installer\XpressengineInstaller;
 
@@ -31,10 +30,11 @@ class XpressengineInstallerTest extends TestCase
 
     private function getInstaller()
     {
+        $io = new NullIO();
         $composer = new Composer();
         $composer->setConfig(new Config());
-        $composer->setDownloadManager(m::mock(DownloadManager::class));
+        $composer->setDownloadManager(new DownloadManager($io));
 
-        return new XpressengineInstaller(new NullIO(), $composer);
+        return new XpressengineInstaller($io, $composer);
     }
 }

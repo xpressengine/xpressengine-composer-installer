@@ -2,8 +2,6 @@
 /**
  * This file is XpressEngine installer append to Composer installer.
  *
- * PHP version 5
- *
  * @category    Installer
  * @package     Xpressengine\Installer
  * @author      XE Developers <developers@xpressengine.com>
