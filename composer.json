@@ -19,6 +19,7 @@
         "class": "Xpressengine\\Installer\\XpressengineInstallerPlugin"
     },
     "require": {
+        "php": ">=7.1",
         "composer-plugin-api": "^1.1||^2.0"
     },
     "require-dev": {

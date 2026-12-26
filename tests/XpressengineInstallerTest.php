@@ -1,16 +1,22 @@
 <?php
-use Mockery as m;
 
-class XpressengineInstallerTest extends PHPUnit_Framework_TestCase
+use Composer\Composer;
+use Composer\Config;
+use Composer\Downloader\DownloadManager;
+use Composer\IO\NullIO;
+use Composer\Package\Package;
+use Mockery as m;
+use PHPUnit\Framework\TestCase;
+use Xpressengine\Installer\XpressengineInstaller;
+
+class XpressengineInstallerTest extends TestCase
 {
-    public function testGetPackageBasePathReturnsBasePathString()
+    public function testPluginInstallPath()
     {
         $installer = $this->getInstaller();
 
-        $package = m::mock('Composer\Package\PackageInterface');
-        $package->shouldReceive('getPrettyName')->andReturn('xe-foo/bar');
-
-        $path = $installer->getPackageBasePath($package);
+        $package = new Package('xe-foo/bar', '1.0.0.0', '1.0.0');
+        $path = $installer->getInstallPath($package);
 
         $this->assertEquals('plugins/bar', $path);
     }
@@ -25,16 +31,10 @@ class XpressengineInstallerTest extends PHPUnit_Framework_TestCase
 
     private function getInstaller()
     {
-        $composer = m::mock('Composer\Composer');
-        $io = m::mock('Composer\IO\IOInterface');
-        $config = m::mock('Composer\Config');
+        $composer = new Composer();
+        $composer->setConfig(new Config());
+        $composer->setDownloadManager(m::mock(DownloadManager::class));
 
-        $composer->shouldReceive('getDownloadManager')->andReturnNull();
-        $composer->shouldReceive('getConfig')->andReturn($config);
-
-        $config->shouldReceive('get')->once()->with('vendor-dir')->andReturn('vendor');
-        $config->shouldReceive('get')->once()->with('bin-dir')->andReturn('vendor/bin');
-
-        return new Xpressengine\Installer\XpressengineInstaller($io, $composer);
+        return new XpressengineInstaller(new NullIO(), $composer);
     }
 }

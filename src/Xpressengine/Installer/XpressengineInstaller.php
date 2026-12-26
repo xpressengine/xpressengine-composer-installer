@@ -54,8 +54,13 @@ class XpressengineInstaller extends LibraryInstaller
      * @param Filesystem|null $filesystem
      * @param BinaryInstaller|null $binaryInstaller
      */
-    public function __construct(IOInterface $io, Composer $composer, $type = 'library', Filesystem $filesystem = null, BinaryInstaller $binaryInstaller = null)
-    {
+    public function __construct(
+        IOInterface $io,
+        Composer $composer,
+        $type = 'library',
+        ?Filesystem $filesystem = null,
+        ?BinaryInstaller $binaryInstaller = null
+    ) {
         static::$changed = [
             'installed' => [],
             'updated' => [],
