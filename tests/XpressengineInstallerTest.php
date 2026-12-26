@@ -10,17 +10,17 @@ use Xpressengine\Installer\XpressengineInstaller;
 
 class XpressengineInstallerTest extends TestCase
 {
-    public function testPluginInstallPath()
+    public function testPluginInstallPath(): void
     {
         $installer = $this->getInstaller();
 
         $package = new Package('xe-foo/bar', '1.0.0.0', '1.0.0');
         $path = $installer->getInstallPath($package);
 
-        $this->assertEquals('plugins/bar', $path);
+        $this->assertSame('plugins/bar', $path);
     }
 
-    public function testSupportsReturnsTrueWhenRightPackageType()
+    public function testSupportsReturnsTrueWhenRightPackageType(): void
     {
         $installer = $this->getInstaller();
 
@@ -28,7 +28,7 @@ class XpressengineInstallerTest extends TestCase
         $this->assertTrue($installer->supports('xpressengine-plugin'));
     }
 
-    private function getInstaller()
+    private function getInstaller(): XpressengineInstaller
     {
         $io = new NullIO();
         $composer = new Composer();

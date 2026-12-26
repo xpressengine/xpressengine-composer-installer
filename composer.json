@@ -12,19 +12,19 @@
         }
     ],
     "autoload": {
-        "psr-0": {
-            "Xpressengine\\Installer": "src/"
+        "psr-4": {
+            "Xpressengine\\Installer\\": "src/Xpressengine/Installer/"
         }
     },
     "extra": {
         "class": "Xpressengine\\Installer\\XpressengineInstallerPlugin"
     },
     "require": {
-        "php": ">=7.1",
+        "php": "^8.3",
         "composer-plugin-api": "^2.0"
     },
     "require-dev": {
         "composer/composer": "^2.0",
-        "phpunit/phpunit": "^9.6 || ^12.5"
+        "phpunit/phpunit": "^12.5"
     }
 }

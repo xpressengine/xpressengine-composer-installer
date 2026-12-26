@@ -4,13 +4,15 @@ Composer를 통해 XE 플러그인을 `plugins/` 디렉터리에 설치하는 Co
 
 ## 요구 사항
 
-- PHP 7.1 이상
+- PHP 8.3 이상 (8.x)
 - Composer 2.x
+
+위 요구 사항은 현재 개발 브랜치 기준입니다. 배포된 버전의 요구 사항은 해당 릴리스에서 확인하세요.
 
 ## 설치
 
 ```bash
-composer require "xpressengine/installer:^2.0"
+composer require xpressengine/installer
 ```
 
 Composer 2.2 이상에서는 플러그인 실행 허용 설정이 필요할 수 있습니다.
